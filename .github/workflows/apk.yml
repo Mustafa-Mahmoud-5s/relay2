@@ -20,6 +20,7 @@ jobs:
             sed -i "s|<application|<uses-permission android:name=\"android.permission.$p\"/>\n    <application|" android/app/src/main/AndroidManifest.xml
           done
       - run: flutter pub get
+      - run: sed -i 's/\(compileSdk\(Version\)\?[ =]*\)33/\136/' $PUB_CACHE/hosted/pub.dev/flutter_blue_plus_android-*/android/build.gradle*
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
